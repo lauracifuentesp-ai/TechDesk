@@ -1,71 +1,57 @@
 # TechDesk Móvil
 
-Tercera etapa del proyecto. La interfaz móvil es un cliente web específico para pantallas pequeñas; permite iniciar sesión, registrar solicitudes y consultar su estado e historial. El cliente Android instalable usa una WebView para presentar esta interfaz y un selector de servidor. Los tres clientes utilizan la misma API REST de Node.js y su base de datos SQLite.
+TechDesk dispone de una interfaz móvil específica en HTML, CSS y JavaScript y un cliente Android instalable que presenta esa interfaz en una WebView. Ambos se comunican con la misma API REST y la base de datos SQLite del servidor.
 
-## Instalación de la etapa
+## Instalador Android
 
-1. Descomprime el ZIP de la actualización.
-2. Mueve la carpeta `TechDesk_Movil` dentro de tu carpeta original `TechDesk`.
-3. Abre la carpeta original TechDesk en Visual Studio Code.
-4. Detén el servidor con Ctrl+C en su terminal. No elimines la carpeta data ni reemplaces la carpeta raíz.
-5. Desde una terminal de la raíz ejecuta:
+- Archivo: [android/dist/TechDeskMobile.apk](android/dist/TechDeskMobile.apk).
+- Tipo: APK de depuración para evaluación académica.
+- Android mínimo: 7.0 (API 24).
+- Código fuente: [android/](android/).
+- Clase principal: android/app/src/main/java/co/edu/techdesk/mobile/MainActivity.java.
 
-   ```bash
-   node TechDesk_Movil/instalar.mjs
-   ```
+Descarga el APK en un dispositivo Android autorizado para pruebas o en un emulador compatible e instálalo. Si el dispositivo indica que requiere autorización para instalar desde la aplicación que abre el archivo, concédela únicamente para este APK de demostración si confías en su origen.
 
-   El script verifica que el servidor sea el original, copia la interfaz, el proyecto Android y el workflow de compilación, y actualiza únicamente la entrega de archivos estáticos del servidor. No modifica la base de datos, la lógica del negocio ni el JAR.
-6. Cuando confirme la instalación, puedes retirar la carpeta temporal `TechDesk_Movil`. Conserva las nuevas carpetas `web/mobile` y `android`, los demás archivos agregados y el workflow oculto `.github/workflows/android.yml`.
+Con el servidor funcionando, abre TechDesk, indica la URL del servidor y pulsa Conectar. Para el emulador estándar en el mismo equipo usa http://10.0.2.2:3000. En un dispositivo físico usa http://IP-DEL-SERVIDOR:3000 en una red privada, con el servidor escuchando en la red local. El APK requiere conexión a la API y a la interfaz móvil; no almacena solicitudes para uso sin conexión.
 
-## Probar primero en Mac
+Consulta [el README principal](README.md) para iniciar el servidor y conocer las cuentas de prueba.
 
-```bash
-npm start
-```
+## Interfaz móvil en iPhone
 
-Abre http://localhost:3000/mobile/. La interfaz móvil es distinta a la web administrativa. Inicia sesión como docente de prueba (docente@techdesk.test / DemoDoc123), crea un caso y consulta su historial. Verifica que la solicitud aparezca en la web al ingresar como administrador y en el JAR al actualizar.
+El APK no es compatible con iOS. La alternativa implementada para iPhone es la interfaz móvil web:
 
-## Probar el cliente móvil en iPhone
-
-El iPhone no admite APK de Android. La interfaz móvil web se puede usar en Safari y, si está disponible, añadir a la pantalla de inicio como acceso directo/aplicación web. Esta prueba no sustituye la compilación ni la verificación del APK.
-
-1. Conecta el iPhone y la Mac a la misma red Wi-Fi privada y de confianza. No uses información real.
-2. Detén el servidor (Ctrl+C) y reinícialo permitiendo conexiones de la red local:
+1. Conecta el iPhone y el equipo servidor a la misma red Wi-Fi privada.
+2. Ejecuta el servidor permitiendo conexiones locales, según el sistema operativo. En macOS:
 
    ```bash
    HOST=0.0.0.0 npm start
    ```
 
-   En otra terminal, consulta la IP local de la conexión Wi-Fi:
+3. En otra terminal consulta la IP privada del equipo. En macOS, `ipconfig getifaddr en0` suele mostrar la IP Wi-Fi.
+4. Abre Safari y visita http://IP-DEL-SERVIDOR:3000/mobile/, sustituyendo la IP por la obtenida.
+5. Inicia sesión como docente de prueba, crea una solicitud y valida que pueda consultarse en los demás clientes.
 
-   ```bash
-   ipconfig getifaddr en0
-   ```
+Si Safari ofrece la opción, se puede agregar la interfaz móvil a la pantalla de inicio. No corresponde a un paquete nativo iOS.
 
-3. Abre Safari en el iPhone y escribe `http://IP-DE-LA-MAC:3000/mobile/`, reemplazando IP-DE-LA-MAC por el número obtenido. Si no carga, revisa la red, el firewall de macOS y que el servidor siga activo. No desactives el firewall ni abras puertos de Internet.
-4. Inicia sesión con el usuario docente. Crea una solicitud y verifica la sincronización desde los otros dos entornos. Si deseas, usa Compartir → Agregar a pantalla de inicio, si Safari ofrece esa opción.
-5. Cuando termine la demostración, detén el servidor (Ctrl+C). Para trabajar solo en Mac de nuevo, ejecuta `npm start`.
+## Recompilar el APK
 
-## APK Android
+Desde GitHub Actions, selecciona el workflow **Compilar APK TechDesk** y ejecútalo manualmente si tienes permisos. El flujo de trabajo está en .github/workflows/android.yml; utiliza JDK 17, las herramientas del SDK Android 35 y Gradle 8.11.1.
 
-El proyecto fuente se encuentra en `android`. El APK aún debe compilarse. No se ha ejecutado ni compilado en un SDK Android en el entorno de preparación, por lo que es necesario validar el resultado de la compilación y probarlo en Android.
+Al terminar, descarga el artefacto TechDeskMobile-APK y extrae el APK. Si se decide reemplazar el instalador de la entrega, guarda la nueva compilación en android/dist/TechDeskMobile.apk y repite las pruebas. El APK actual ya está compilado, por lo que no se necesita Android Studio para instalarlo.
 
-### Construcción desde GitHub Actions (sin Android Studio)
+## Prueba automatizada del APK
 
-Una vez publicado el proyecto en GitHub, conserva el archivo `.github/workflows/android.yml`. Desde la pestaña Actions del repositorio, selecciona "Compilar APK TechDesk" y el botón "Run workflow". El workflow usa JDK 17, SDK Android 35, Android Gradle Plugin 8.9.2 y Gradle 8.11.1. Descarga el artefacto TechDeskMobile-APK y extrae TechDeskMobile.apk. Guárdalo también en el repositorio, por ejemplo en `android/dist/TechDeskMobile.apk`, pues los artefactos de Actions tienen retención limitada.
+El workflow **Probar APK Android**, disponible en .github/workflows/prueba-android.yml, inicia un emulador API 35 e instala el APK que se encuentra en android/dist/TechDeskMobile.apk. Ejecuta android/tests/prueba-apk.mjs, que levanta un servidor de prueba con una base de datos SQLite independiente en memoria y realiza acciones con ADB y WebView DevTools.
 
-### Ejecución en Android
+Pasos:
 
-Instala el APK de depuración en un dispositivo Android de prueba o en un emulador autorizado. La aplicación abre una pantalla para configurar la dirección del servidor. Desde un emulador Android estándar en la misma Mac, normalmente se usa http://10.0.2.2:3000. En un Android físico usa la IP privada de la Mac y el servidor iniciado en la red de confianza. El APK requiere que la API y la interfaz móvil estén activas; no realiza operaciones sin conexión.
+1. Abre Actions → Probar APK Android.
+2. Elige Run workflow en la rama main si tienes permisos.
+3. Al finalizar, comprueba el estado de la ejecución y descarga el artefacto Evidencias-APK-Android.
+4. Consulta resultado.json y las capturas generadas.
 
-### Limitaciones de seguridad
+La ejecución compartida fue exitosa: se instaló el APK, se inició sesión como docente, se consultaron solicitudes, se registró una solicitud visible para el administrador a través de la API y se consultó su historial. Las evidencias originales se conservan en [evidencias/android/](evidencias/android/). La captura 04 es duplicada de la 03 y no documenta de forma independiente el formulario. No se realizó una prueba en Android físico.
 
-La app usa HTTP solo para direcciones privadas de demostración, o HTTPS si el servidor dispone de un certificado válido. Mantener las cuentas ficticias exclusivamente en una red de confianza, no publicar el puerto 3000 en Internet y usar HTTPS/autenticación apta para producción antes de un despliegue real. No se omite la validación de certificados.
+## Seguridad
 
-## Pruebas
-
-```bash
-npm test
-```
-
-Las pruebas automatizadas verifican entrega de los recursos móviles, autenticación, registro de solicitudes por el docente, visibilidad desde administrador, cambio de estado e historial. La comprobación visual en iPhone y la ejecución del APK se realizan como pruebas manuales.
+Esta aplicación y sus credenciales ficticias se usan únicamente en la red local de confianza. La WebView está restringida al origen configurado y el cliente admite HTTP para direcciones locales de demostración o HTTPS con certificado válido. Para producción se requieren controles adicionales; no publicar el servidor académico en Internet ni deshabilitar el firewall.

@@ -10,7 +10,7 @@ Cliente de escritorio desarrollado en Java 21 y Swing. Consume la misma API REST
 
 ## Ejecutar
 
-Ubica esta carpeta `desktop` dentro del proyecto `TechDesk`, al mismo nivel de `src`, `web` y `database`. Desde la terminal del proyecto, abre otra terminal para ejecutar el cliente sin detener el servidor:
+Desde la raíz del proyecto TechDesk, inicia el servidor con `npm start`. Abre otra terminal en esa misma carpeta y ejecuta el JAR sin detener el servidor:
 
 ```bash
 java -jar desktop/dist/TechDeskDesktop.jar
@@ -48,9 +48,9 @@ jar --create --file desktop/dist/TechDeskDesktop.jar --main-class techdesk.TechD
 
 ## Pruebas
 
-El cliente HTTP de Java se probó contra el servidor Node.js con una base de datos de prueba independiente, validando inicio de sesión, registro, asignación, resolución, historial y consulta por otro rol. La apertura y el funcionamiento visual deben verificarse en el equipo del usuario.
+El cliente HTTP de Java se probó contra el servidor Node.js con una base de datos de prueba independiente, validando inicio de sesión, registro, asignación, resolución, historial y consulta por otro rol. La interfaz gráfica también se verificó en la Mac de la demostración: se consultaron solicitudes compartidas con la web y el cliente móvil, y se gestionó su estado e historial.
 
-Para ejecutar de nuevo la prueba (creará solicitudes ficticias), usa una instancia de prueba del servidor:
+Para repetir la prueba, utiliza una instancia de servidor con una base temporal en memoria (creará solicitudes ficticias sin afectar la base de datos local):
 
 ```bash
 PORT=39121 DB_PATH=:memory: npm start
@@ -64,4 +64,4 @@ javac -encoding UTF-8 -cp desktop/dist/TechDeskDesktop.jar -d desktop/test-build
 java -ea -cp "desktop/dist/TechDeskDesktop.jar:desktop/test-build" techdesk.SmokeTest http://localhost:39121
 ```
 
-Detén el servidor de prueba con Ctrl+C al terminar.
+Detén el servidor de prueba con Ctrl+C al terminar. Los comandos de compilación y prueba de esta guía usan sintaxis de macOS/Linux; en Windows PowerShell se deben adaptar las variables de entorno y el separador del classpath (punto y coma). El comando habitual java -jar funciona también en Windows.
