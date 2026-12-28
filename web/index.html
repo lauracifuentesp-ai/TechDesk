@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TechDesk · Soporte técnico</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main id="login" class="login">
+ <div class="login-brand"><div class="logo"><span>TD</span> TechDesk</div><div class="login-copy"><h1>Soporte que mantiene<br>todo en marcha.</h1><p>Gestiona las solicitudes tecnológicas de tu institución en un solo lugar.</p></div><div class="login-foot">Gestión de soporte institucional</div></div>
+ <div class="login-panel"><form id="login-form" class="login-form"><h2>Iniciar sesión</h2><p>Accede con tu cuenta de TechDesk.</p><label>Correo electrónico<input required type="email" name="email" autocomplete="username" placeholder="usuario@institucion.edu"></label><label>Contraseña<input required type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña"></label><button class="primary" type="submit">Ingresar</button><p id="login-error" role="alert" class="error"></p><details><summary>Acceso de demostración</summary><div class="demo-accounts"><button type="button" data-demo="admin">Administración</button><button type="button" data-demo="technician">Técnico</button><button type="button" data-demo="requester">Docente</button></div></details></form></div>
+</main>
+<div id="workspace" class="workspace" hidden>
+ <aside><div class="logo"><span>TD</span> TechDesk</div><nav><button id="nav-dashboard" class="active">Resumen</button><button id="nav-tickets">Solicitudes</button><button id="nav-new">Nueva solicitud</button></nav><div class="account"><div class="avatar" id="avatar">T</div><div><strong id="user-name"></strong><small id="user-role"></small></div></div><button id="logout" class="logout">Cerrar sesión</button></aside>
+ <main class="content"><header><div><p class="eyebrow">Mesa de servicio</p><h1 id="page-title">Resumen</h1><p id="welcome"></p></div><button id="new-ticket" class="primary">+ Nueva solicitud</button></header>
+ <div id="notice" role="status" hidden></div>
+ <section class="metrics" id="metrics"></section>
+ <section id="ticket-section" class="panel"><div class="section-head"><div><h2 id="list-title">Solicitudes recientes</h2><p id="list-description">Consulta el estado y la prioridad de los casos.</p></div><button id="refresh" class="secondary">Actualizar</button></div>
+ <div class="filters"><input id="search" type="search" placeholder="Buscar por título o ubicación" aria-label="Buscar solicitudes"><select id="filter-status" aria-label="Filtrar estado"><option value="">Todos los estados</option><option>Abierta</option><option>En proceso</option><option>Resuelta</option><option>Cerrada</option></select><select id="filter-priority" aria-label="Filtrar prioridad"><option value="">Todas las prioridades</option><option>Baja</option><option>Media</option><option>Alta</option><option>Crítica</option></select></div>
+ <div class="table-wrap"><table><thead><tr><th>Solicitud</th><th>Categoría / ubicación</th><th>Prioridad</th><th>Estado</th><th>Asignado a</th><th></th></tr></thead><tbody id="ticket-rows"></tbody></table></div><p id="empty" hidden>No hay solicitudes con estos filtros.</p></section>
+ </main>
+</div>
+<dialog id="editor"><form id="ticket-form"><div class="dialog-head"><h2>Nueva solicitud</h2><button type="button" class="close" data-close="editor" aria-label="Cerrar">×</button></div><label>Asunto<input name="title" maxlength="120" required placeholder="Ej. Equipo sin conexión a internet"></label><label>Descripción<textarea name="description" maxlength="1000" required rows="4" placeholder="Describe qué sucede"></textarea></label><div class="fields"><label>Categoría<select name="category"><option>Hardware</option><option>Software</option><option>Redes</option><option>Cuentas y accesos</option><option>Otros</option></select></label><label>Prioridad<select name="priority"><option>Baja</option><option selected>Media</option><option>Alta</option><option>Crítica</option></select></label></div><label>Ubicación<input name="location" maxlength="100" required placeholder="Ej. Sala de sistemas"></label><p id="create-error" class="error" role="alert"></p><div class="dialog-actions"><button class="secondary" type="button" data-close="editor">Cancelar</button><button class="primary" type="submit">Registrar solicitud</button></div></form></dialog>
+<dialog id="detail"><div id="detail-content"></div></dialog>
+<script src="/app.js" defer></script>
+</body></html>

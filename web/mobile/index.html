@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TechDesk Móvil</title><meta name="theme-color" content="#193c3d">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="TechDesk">
+<link rel="apple-touch-icon" href="/mobile/icon-192.png"><link rel="manifest" href="/mobile/manifest.webmanifest"><link rel="stylesheet" href="/mobile/style.css">
+</head>
+<body>
+<main id="login" class="screen login-screen">
+ <div class="brand"><span class="logo">TD</span><span>TechDesk<small>Móvil</small></span></div>
+ <section class="login-card"><p class="kicker">Mesa de servicio</p><h1>Solicita ayuda desde donde estés.</h1><p class="muted">Ingresa para registrar un incidente y consultar su estado.</p>
+ <form id="login-form">
+  <label>Correo electrónico<input name="email" required type="email" autocomplete="username" placeholder="usuario@institucion.edu" autocapitalize="none"></label>
+  <label>Contraseña<input name="password" required type="password" autocomplete="current-password" placeholder="Tu contraseña"></label>
+  <button class="primary full" type="submit">Ingresar</button><p class="error" id="login-error" role="alert"></p>
+  <button type="button" class="text-button full" id="demo">Usar cuenta de docente de prueba</button>
+ </form></section>
+ <p class="foot">Soporte tecnológico institucional</p>
+</main>
+<div id="app" class="screen app-screen" hidden>
+ <header class="top"><div class="brand"><span class="logo">TD</span><span>TechDesk<small>Móvil</small></span></div><button id="logout" class="text-button">Salir</button></header>
+ <main id="content">
+ <section id="home">
+  <div class="heading"><p class="kicker" id="role"></p><h1 id="greeting">Hola</h1><p class="muted">Consulta y registra solicitudes de soporte.</p></div>
+  <div class="summary"><div><span class="muted">Pendientes</span><strong id="pending">—</strong></div><div><span class="muted">Resueltas / cerradas</span><strong id="done">—</strong></div></div>
+  <button id="new-ticket" class="primary full new">+ Nueva solicitud</button>
+  <div class="list-title"><h2>Solicitudes</h2><button id="refresh" class="text-button">Actualizar</button></div>
+  <label class="sr-only" for="filter">Filtrar por estado</label><select id="filter"><option value="">Todos los estados</option><option>Abierta</option><option>En proceso</option><option>Resuelta</option><option>Cerrada</option></select>
+  <div id="tickets" class="ticket-list"></div><p id="empty" class="muted" hidden>No hay solicitudes en esta categoría.</p>
+ </section>
+ <section id="create" hidden>
+  <button class="text-button back" id="back-create">← Volver</button><h1>Nueva solicitud</h1><p class="muted">Cuéntanos qué necesitas solucionar.</p>
+  <form id="ticket-form" class="form-card"><label>Asunto<input name="title" maxlength="120" required placeholder="Ej. El computador no enciende"></label>
+  <label>Descripción<textarea name="description" maxlength="1000" required rows="4" placeholder="Describe el incidente"></textarea></label>
+  <label>Categoría<select name="category"><option>Hardware</option><option>Software</option><option>Redes</option><option>Cuentas y accesos</option><option>Otros</option></select></label>
+  <label>Prioridad<select name="priority"><option>Baja</option><option selected>Media</option><option>Alta</option><option>Crítica</option></select></label>
+  <label>Ubicación<input name="location" maxlength="100" required placeholder="Ej. Aula 101"></label><button class="primary full" type="submit">Registrar solicitud</button><p class="error" id="create-error" role="alert"></p></form>
+ </section>
+ <section id="detail" hidden><button class="text-button back" id="back-detail">← Volver</button><div id="detail-body"></div></section>
+ <div id="notice" role="status" hidden></div>
+ </main>
+ <nav aria-label="Navegación móvil" class="bottom-nav"><button id="nav-home" aria-current="page">Solicitudes</button><button id="nav-new">Nueva solicitud</button></nav>
+</div>
+<script src="/mobile/app.js" defer></script>
+</body></html>
