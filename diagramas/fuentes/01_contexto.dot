@@ -1,0 +1,13 @@
+digraph Contexto {
+  graph [bgcolor="white", rankdir=TB, pad=0.28, nodesep=0.32, ranksep=0.88, fontname="Helvetica", fontsize=22, labelloc=t, label="01  |  Contexto del sistema (C4 · Nivel 1)\nTechDesk — Mesa de servicio institucional"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, margin="0.23,0.18", color="#365c63", penwidth=1.2, fillcolor="#eef5f6", fontcolor="#17343b"];
+  edge [color="#4d6870", fontname="Helvetica", fontsize=11, fontcolor="#314e55", arrowsize=0.8];
+  docente [label="Docente / solicitante\n[Persona]\nReporta incidentes y consulta\nsus solicitudes"];
+  tecnico [label="Técnico de soporte\n[Persona]\nAtiende solicitudes y\nregistra avances"];
+  admin [label="Administrador TI\n[Persona]\nSupervisa, asigna y\ngestiona solicitudes"];
+  sistema [label="TechDesk\n[Sistema de software]\nCentraliza el registro, la atención y el seguimiento\nde solicitudes tecnológicas en una institución educativa.\nAcceso web, escritorio y móvil.", fillcolor="#176d68",color="#124e4c",fontcolor="white",penwidth=2];
+  {rank=same; docente; tecnico; admin}
+  docente -> sistema [label=" Registra y consulta "];
+  tecnico -> sistema [label=" Gestiona y resuelve "];
+  admin -> sistema [label=" Supervisa y asigna "];
+}

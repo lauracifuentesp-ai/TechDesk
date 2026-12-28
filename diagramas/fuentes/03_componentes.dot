@@ -1,0 +1,27 @@
+digraph Componentes {
+ graph [bgcolor="white", rankdir=TB, pad=0.27, nodesep=0.43, ranksep=0.72, fontname="Helvetica", fontsize=22, labelloc=t, label="03  |  Componentes del servidor (C4 · Nivel 3)\nTechDesk — Organización y dependencias",newrank=true];
+ node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=12,margin="0.23,0.15",color="#365c63",fillcolor="#eaf4f4",fontcolor="#17343b"];
+ edge [color="#4d6870",fontname="Helvetica",fontsize=10,fontcolor="#314e55",arrowsize=0.75];
+ web [label="Web\nweb/app.js"];
+ desktop [label="Escritorio\nApiClient.java"];
+ mobile [label="Móvil\nweb/mobile/app.js\nSafari / WebView"];
+ {rank=same; web; desktop; mobile}
+ subgraph cluster_server {
+   label="Servidor central Node.js"; labelloc=t; labeljust=l; fontname="Helvetica"; fontsize=14; color="#9eb9b8";fontcolor="#176d68";style="rounded,dashed";margin=20;
+   routes [label="Controlador HTTP / API REST\nsrc/server.js\nRutas, archivos estáticos, JSON y errores",fillcolor="#176d68",fontcolor="white",color="#12534e"];
+   service [label="Servicio de negocio\nsrc/service.js · createService()\nSesiones, permisos, validaciones, tickets e historial",fillcolor="#e0efec"];
+   dbjs [label="Inicialización y utilidades de datos\nsrc/db.js · openDatabase()\nConexión SQLite, consultas compartidas y hash de claves"];
+   schema [label="Esquema relacional\ndatabase/schema.sql\nTablas, restricciones y relaciones",fillcolor="#f3f5f6"];
+   routes -> service [label=" Inyecta conexión y delega operaciones "];
+   routes -> dbjs [label=" Abre conexión ", constraint=false];
+   service -> dbjs [label=" Importa verifyPassword y ticketSelect "];
+   dbjs -> schema [label=" Lee al inicializar "];
+   {rank=same; dbjs; schema}
+ }
+ sqlite [shape=cylinder,style=filled,label="SQLite\ndata/techdesk.sqlite\nusers · tickets · ticket_history",fillcolor="#dce9f3",color="#52758b"];
+ web -> routes [label=" API REST "];
+ desktop -> routes [label=" API REST "];
+ mobile -> routes [label=" API REST "];
+ dbjs -> sqlite [label=" Inicializa / conecta "];
+ service -> sqlite [label=" Ejecuta SQL mediante\n conexión inyectada "];
+}

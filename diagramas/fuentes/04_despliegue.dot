@@ -1,0 +1,36 @@
+digraph Despliegue {
+ graph [bgcolor="white",rankdir=TB,pad=0.27,nodesep=0.38,ranksep=0.83,fontname="Helvetica",fontsize=22,labelloc=t,label="04  |  Despliegue de demostración\nTechDesk — Entornos local y de prueba Android",newrank=true];
+ node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=12,margin="0.22,0.15",color="#365c63",fillcolor="#eaf4f4",fontcolor="#17343b"];
+ edge [color="#4d6870",fontname="Helvetica",fontsize=10,fontcolor="#314e55",arrowsize=0.75];
+ subgraph cluster_local {
+   label="Demostración local · red Wi-Fi privada"; fontname="Helvetica";fontsize=14;color="#9eb9b8";fontcolor="#176d68";style="rounded,dashed";margin=18;
+   subgraph cluster_mac {
+     label="MacBook · macOS";fontname="Helvetica";fontsize=12;color="#8fa9ad";style="rounded";margin=16;
+     navegador [label="Navegador Chrome\nCliente web"];
+     jar [label="Java 21\nTechDeskDesktop.jar"];
+     srv [label="Node.js 24\nServidor HTTP, puerto 3000",fillcolor="#176d68",fontcolor="white",color="#12534e"];
+     sqlite [shape=cylinder,style=filled,label="SQLite\nArchivo local persistente",fillcolor="#dce9f3",color="#52758b"];
+     {rank=same; navegador; jar}
+     navegador -> srv [label=" localhost:3000 "];
+     jar -> srv [label=" localhost:3000 "];
+     srv -> sqlite [label=" SQL local "];
+   }
+   subgraph cluster_iphone {
+      label="iPhone · iOS";fontname="Helvetica";fontsize=12;color="#8fa9ad";style="rounded";margin=16;
+      safari [label="Safari\nInterfaz móvil /mobile/"];
+   }
+   safari -> srv [label=" IP privada de Mac:3000\n HTTP por Wi-Fi "];
+   {rank=same; safari; navegador; jar}
+ }
+ subgraph cluster_ci {
+   label="Prueba automatizada independiente · GitHub Actions";fontname="Helvetica";fontsize=14;color="#9eb9b8";fontcolor="#176d68";style="rounded,dashed";margin=18;
+   emulator [label="Emulador Android\nAPK real + WebView"];
+   testsrv [label="Node.js en runner\nServidor de prueba :3000",fillcolor="#176d68",fontcolor="white",color="#12534e"];
+   testdb [shape=cylinder,style=filled,label="SQLite\nBase temporal en memoria",fillcolor="#dce9f3",color="#52758b"];
+   run [label="Workflow prueba-android.yml\nInstala, ejecuta casos y guarda evidencias",fillcolor="#f3f5f6"];
+   run -> emulator [label=" ADB / DevTools "];
+   emulator -> testsrv [label=" HTTP · 10.0.2.2:3000 "];
+   testsrv -> testdb [label=" SQL local "];
+ }
+ {rank=same; sqlite; testdb}
+}

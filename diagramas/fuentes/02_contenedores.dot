@@ -1,0 +1,25 @@
+digraph Contenedores {
+ graph [bgcolor="white", rankdir=TB, pad=0.27, nodesep=0.36, ranksep=0.72, fontname="Helvetica", fontsize=22, labelloc=t, label="02  |  Contenedores (C4 · Nivel 2)\nTechDesk — Clientes y servicios compartidos", compound=true, newrank=true];
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.20,0.14", color="#365c63", fillcolor="#eaf4f4", fontcolor="#17343b"];
+ edge [color="#4d6870", fontname="Helvetica", fontsize=10, fontcolor="#314e55", arrowsize=0.75];
+ roles [label="Usuarios institucionales\nAdministrador · técnico · solicitante",fillcolor="#f3f5f6"];
+ subgraph cluster_td {
+  label="Sistema TechDesk"; labelloc=t; labeljust=l; fontname="Helvetica"; fontsize=14; fontcolor="#176d68"; color="#9eb9b8"; style="rounded,dashed"; margin=20;
+  web [label="Cliente web\nHTML / CSS / JavaScript\nNavegador | web/"];
+  desktop [label="Cliente de escritorio\nJava 21 / Swing\nTechDeskDesktop.jar"];
+  android [label="Cliente Android\nJava / WebView\nTechDeskMobile.apk"];
+  mobile [label="Interfaz móvil\nHTML / CSS / JavaScript\nweb/mobile/ · Safari o WebView"];
+  api [label="Servidor central\nNode.js · HTTP / REST\nSirve interfaces y ejecuta\nreglas de negocio",fillcolor="#176d68",fontcolor="white",color="#12534e"];
+  db [shape=cylinder,style=filled,label="Base de datos\nSQLite\ndata/techdesk.sqlite\nUsuarios · solicitudes · historial",fillcolor="#dce9f3", color="#52758b"];
+  {rank=same; web; desktop; android}
+  android -> mobile [label=" Presenta /mobile/ "];
+  web -> api [label=" HTTP / JSON "];
+  desktop -> api [label=" HTTP / JSON "];
+  mobile -> api [label=" HTTP / JSON "];
+  api -> db [label=" SQL local · node:sqlite "];
+ }
+ roles -> web [label=" Usa "];
+ roles -> desktop [label=" Usa "];
+ roles -> android [label=" Usa en Android "];
+ roles -> mobile [label=" Usa en Safari "];
+}
